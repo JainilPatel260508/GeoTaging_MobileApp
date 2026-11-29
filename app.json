@@ -4,6 +4,7 @@
     "slug": "plantation-mapper",
     "version": "1.0.0",
     "plugins": [
+      "expo-sharing",
       [
         "expo-image-picker",
         {

@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, BackHandler, FlatList, Pressable, ScrollView, StatusBar, Text, TextInput, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import ExportLocations from './src/ExportLocations';
 import PlantationMap from './src/PlantationMap';
 import PlantationPhoto from './src/PlantationPhoto';
 import { discardCapture, photoFiles } from './src/photos';
@@ -94,6 +95,7 @@ function Mapper() {
       ListHeaderComponent={<View style={{ gap: 14 }}>
         <Button secondary title={group ? 'Back to summary' : 'Back to Home'} onPress={back} />
         <Text accessibilityRole="header" style={s.title}>{group ? group.name : 'Catchment summary'}</Text>
+        {screen === 'summary' && <ExportLocations records={records} />}
       </View>}
       ListEmptyComponent={<Text style={s.body}>Save a plantation to see catchment totals here.</Text>}
       renderItem={group ? renderRecord : ({ item }) => <Pressable accessibilityRole="button"
