@@ -8,20 +8,22 @@ A field worker records the catchment, species, sapling count, optional notes, GP
 
 Download the APK on Android, open it and follow the system installer. If Android requests permission to install from the browser or file manager, allow that source for the installation. Launch **Plantation Mapper** from the app drawer. The submission profile embeds the JavaScript bundle so Metro can be stopped. Expo Go and the standalone app have separate private storage. Capture the viva record in the installed APK.
 
-- [Download Plantation Mapper 1.0.0](https://expo.dev/artifacts/eas/yDy82w7-MUPf6fxH5nrlXiM6jUw3QKeIuW6s9NFqUS8.apk)
-- [Expo build details](https://expo.dev/accounts/jainilpatel260508/projects/plantation-mapper/builds/dbdd345e-ddfd-42f6-96b0-3be86647cf7a)
-- [Release source 408db26](https://github.com/JainilPatel260508/GeoTaging_MobileApp/commit/408db263d10de2e80ab2e4451a8c7b3313c2bb19)
+- [Download Plantation Mapper 1.0.0](https://expo.dev/artifacts/eas/zSNU_MDIwZl3b1pUfaOtFna4iLbbpH2H0eCEvv19tBw.apk)
+- [Expo build details](https://expo.dev/accounts/jainilpatel260508/projects/plantation-mapper/builds/c95cca77-3e73-4aa9-ada0-5f6187c85601)
+- [Release source d131fb3](https://github.com/JainilPatel260508/GeoTaging_MobileApp/commit/d131fb3507d8dd62d2f707c44a6b62c3ab90e552)
 
 ### Submission artifact verification
 
-The downloaded APK is 72,492,849 bytes. Android build tools verified APK Signature Scheme v2, package `com.jainilpatel.plantationmapper`, version 1.0.0 (code 2) and launch activity `MainActivity`. Its archive contains `assets/index.android.bundle`.
+The downloaded APK is 72,552,789 bytes. Android build tools verified APK Signature Scheme v2, package `com.jainilpatel.plantationmapper`, version 1.0.0 (code 4) and launch activity `MainActivity`. Its archive contains `assets/index.android.bundle`.
 
 | Fingerprint | Value |
 |---|---|
-| APK SHA-256 | `6f2633b8e9172febcfcf5db406fceab54c97642dd73d842a65fb3635345cf4e0` |
+| APK SHA-256 | `f0a8a2533d68ac8ea32b046aaaa1101aff215be86c544e05d4252948e31fb267` |
 | Signing certificate SHA-1 | `61:84:3A:D0:B3:CE:EF:6F:A0:FD:48:77:47:CE:97:EF:A3:64:76:70` |
 
-All eleven logic tests, Expo dependency checks, Expo Doctor (20/20), and the Android bundle export passed. ADB listed no device or running emulator. The phone acceptance test below remains pending.
+All 14 logic tests, Expo dependency checks, Expo Doctor (20/20), and the Android bundle export passed. On an Android 15 ARM64 emulator, the previous version installed successfully but crashed during WorkManager initialization. Its compiled database class lacked the no-argument constructor that Android invokes at startup. The release keep rule preserves that constructor.
+
+Version 4 passed an in-place upgrade over version 2 using `adb install -r`. With Metro stopped, tapping the app drawer icon reached Home, **Add plantation** opened the form, and a force-stop followed by another launcher tap reached Home again. On your phone, choose **Update** if prompted, then **Open**. Keep the existing installation and app data. The field acceptance test below still needs a physical phone.
 
 ## Run and rebuild
 
